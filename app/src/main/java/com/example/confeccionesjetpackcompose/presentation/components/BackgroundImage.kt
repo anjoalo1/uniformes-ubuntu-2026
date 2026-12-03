@@ -13,12 +13,12 @@ import com.example.confeccionesjetpackcompose.R
 
 @Composable
 fun BackgroundImage(
-    alpha: Float = 0.15f,
+    alpha: Float = 0.7f,
     content: @Composable BoxScope.() -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Image(
-            painter = painterResource(id = R.drawable.confecciones_monadita),
+            painter = painterResource(id = R.drawable.confecciones),
             contentDescription = null,
             modifier = Modifier
                 .fillMaxSize()

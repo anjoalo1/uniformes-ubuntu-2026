@@ -87,7 +87,7 @@ fun MenuDesplegableConOpciones(uniformesdb: List<UniformesDb>) {
     var opcionSeleccionada by remember { mutableStateOf<String?>(null) }
 
     Box (modifier=Modifier
-        .background(Color(0xFF1111AA))
+
     ){
         IconButton(onClick = { expanded = true }) {
             //Text(text = opcionSeleccionada ?: "Selecciona una opción")
@@ -374,7 +374,7 @@ fun SearchBySchool(uniformesdbpasar: List<UniformesDb>, viewModel: BillViewModel
 
     val searchUniformesBySizeArticle = if (selectedSize.isNotEmpty() && selectedSchool.isNotEmpty() && selectedSchool =="Milagrosa") {
        val uniformeOnlyGirl = uniformesDbToUniformes.filter { (it.nameArticle == "camibuso" || it.nameArticle == "chaqueta" || it.nameArticle == "sudadera"
-                || it.nameArticle == "jardinera" ) && it.size == selectedSize }
+                || it.nameArticle == "jardinera" || it.nameArticle=="pantaloneta") && it.size == selectedSize }
         //viewModel.searchSizerArticleArray(selectedSize) // Debes implementar esta función para filtrar por artículo
         uniformeOnlyGirl
     }else if(selectedSize.isNotEmpty() && selectedSchool.isNotEmpty() && selectedSchool !="Milagrosa"){

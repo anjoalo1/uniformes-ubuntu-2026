@@ -51,6 +51,7 @@ fun StartMenu(navController: NavController) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize()
+                .background(Color.Transparent)
         ) {
             items(menuItems) { item ->
                 MenuCard(item = item) {
@@ -72,7 +73,7 @@ fun MenuCard(item: NameNavigation, onClick: () -> Unit) {
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = Color(0x994CAF50))
     ) {
         Column(
             modifier = Modifier
@@ -83,14 +84,14 @@ fun MenuCard(item: NameNavigation, onClick: () -> Unit) {
             Box(
                 modifier = Modifier
                     .size(48.dp)
-                    .background(item.color.copy(alpha = 0.15f), RoundedCornerShape(12.dp)),
+                    .background(Color.Transparent, RoundedCornerShape(12.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     imageVector = item.icon,
                     contentDescription = item.nameNavigacion,
                     tint = item.color,
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(70.dp)
                 )
             }
 
