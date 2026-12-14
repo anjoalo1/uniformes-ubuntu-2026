@@ -365,7 +365,8 @@ fun SearchBySchool(uniformesdbpasar: List<UniformesDb>, viewModel: BillViewModel
     var expanded3 by remember { mutableStateOf(false) }
     var selectedGender: String by remember { mutableStateOf("") }
 
-    val schoolNameArray = arrayOf("Milagrosa", "Cervantes")
+    val schoolNameArray = arrayOf("Milagrosa", "comercial")
+    val schoolGenderArray = arrayOf("masculino", "femenino")
 
     val mapperUNiformesDb = MapperUniformesDb()
     //tranforma una List<UniformesDb> a List<Uniformes>
@@ -377,12 +378,25 @@ fun SearchBySchool(uniformesdbpasar: List<UniformesDb>, viewModel: BillViewModel
                 || it.nameArticle == "jardinera" || it.nameArticle=="pantaloneta") && it.size == selectedSize }
         //viewModel.searchSizerArticleArray(selectedSize) // Debes implementar esta función para filtrar por artículo
         uniformeOnlyGirl
-    }else if(selectedSize.isNotEmpty() && selectedSchool.isNotEmpty() && selectedSchool !="Milagrosa"){
-        val uniformeBoy = uniformesDbToUniformes.filter { (it.nameArticle == "camibuso" || it.nameArticle == "chaqueta" || it.nameArticle == "sudadera"
-                || it.nameArticle == "pantalon" ) && it.size == selectedSize }
-        uniformeBoy
-    }
+    }else if(selectedSize.isNotEmpty() && selectedSchool.isNotEmpty() && selectedGender.isNotEmpty() && selectedSchool=="comercial") {
+        when (selectedGender) {
+            "femenino" -> {
+                uniformesDbToUniformes.filter {
+                    // Agrega aquí las prendas de niña (ej. falda)
+                    (it.nameArticle == "camibuso" || it.nameArticle == "chaqueta" || it.nameArticle == "sudadera" || it.nameArticle=="falda" || it.nameArticle=="pantaloneta") && it.size == selectedSize
+                }
 
+            }
+            "masculino" -> {
+                uniformesDbToUniformes.filter {
+                    // Agrega aquí las prendas de niño (ej. pantalon)
+                    (it.nameArticle == "camibuso" || it.nameArticle == "chaqueta" || it.nameArticle == "sudadera" || it.nameArticle == "pantalon" || it.nameArticle == "pantaloneta") && it.size == selectedSize
+                }
+            }
+
+            else -> {emptyList()}
+        }
+    }
     else {
         emptyList()
     }
@@ -446,6 +460,39 @@ fun SearchBySchool(uniformesdbpasar: List<UniformesDb>, viewModel: BillViewModel
                 }
             }
         }
+
+        //box para seleccionar gender(masculino o femenino)
+        if(selectedSchool=="Milagrosa" || selectedSchool.isEmpty()|| selectedSize.isEmpty()){
+
+        }else {
+
+
+            Box {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    IconButton(onClick = { expanded3 = true }) {
+                        // Icon(Icons.Default.base, contentDescription = "Person")
+                        Icon(
+                            painter = painterResource(id = R.drawable.baseline_format_list_numbered_24),
+                            contentDescription = "null"
+                        )
+
+                    }
+                    Text(text = selectedGender, color = colorLetter)
+                }
+                DropdownMenu(expanded = expanded3, onDismissRequest = { expanded3 = false }) {
+                    schoolGenderArray.forEach { schoolGender ->
+                        DropdownMenuItem(
+                            text = { Text(schoolGender, color = colorLetter) },
+                            onClick = {
+                                selectedGender = schoolGender
+                                expanded3 = false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
 
         Button(
             modifier = Modifier
